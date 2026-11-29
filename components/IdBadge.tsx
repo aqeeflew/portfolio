@@ -153,7 +153,7 @@ export default function IdBadge({ photo, fullName, title, subtitle, idNo, locati
       >
         <div className="-mt-1 h-5 w-10 rounded-b-md border-2 border-slate-400 bg-gradient-to-b from-slate-300 to-slate-500 shadow" />
         <div className="-mt-1 h-4 w-3 rounded-full border-2 border-slate-400" />
-        <div className="-mt-1 w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#121a33] to-[#0b1020] shadow-2xl shadow-black/60">
+        <div className="-mt-1 w-full overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#1a2546]/70 to-[#0b1020]/80 shadow-2xl shadow-black/60 ring-1 ring-inset ring-white/5 backdrop-blur-xl">
           <div className="mx-auto mt-3 h-2 w-12 rounded-full bg-black/60 ring-1 ring-white/10" />
           <div className="flex items-center justify-between px-5 pt-3">
             <span className="rounded bg-accent/15 px-2 py-0.5 font-mono text-[10px] font-bold tracking-widest text-accent">

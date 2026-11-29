@@ -40,6 +40,7 @@ const initials = site.name.slice(0, 2).toUpperCase();
 export default function Home() {
   return (
     <>
+      <div aria-hidden className="ambient" />
       <SmoothScroll />
       <BootIntro name={site.fullName} />
       <Nav name={site.name} showServices={services.show} />

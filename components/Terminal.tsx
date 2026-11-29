@@ -93,7 +93,7 @@ export default function Terminal({ data }: { data: Data }) {
 
   return (
     <div
-      className="card overflow-hidden bg-ink-2/90 font-mono text-[13px] shadow-2xl shadow-accent/10 backdrop-blur"
+      className="card overflow-hidden bg-ink-2/55 font-mono text-[13px] shadow-2xl shadow-accent/10 backdrop-blur"
       onClick={() => input.current?.focus({ preventScroll: true })}
     >
       <div className="flex items-center gap-2 border-b border-line bg-white/5 px-4 py-2.5">
