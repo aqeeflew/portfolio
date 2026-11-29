@@ -98,9 +98,9 @@ export const site = {
     },
     {
       title: "Founder & Web Developer",
-      org: "[Nama bisnes portfolio website]",
+      org: "Portilo",
       period: "2026 — Present",
-      points: ["Design and build portfolio websites for students, fresh grads, freelancers and creatives."],
+      points: ["Founded Portilo to design and build portfolio websites for students, fresh grads, freelancers and creatives in Malaysia."],
     },
     {
       title: "President",
@@ -159,9 +159,10 @@ export const site = {
 
 export const services = {
   show: true,
+  brand: "Portilo",
   heading: "Need a portfolio like this?",
   intro:
-    "I build portfolio websites for students, fresh grads, freelancers and creatives in Malaysia. Fast, mobile-friendly, and yours to keep.",
+    "Through Portilo, I build portfolio websites for students, fresh grads, freelancers and creatives in Malaysia. Fast, mobile-friendly, and yours to keep.",
   earlyBird: "Early bird: 30–40% off for my first 5 clients.",
   packages: [
     {

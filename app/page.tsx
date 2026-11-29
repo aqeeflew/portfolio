@@ -310,7 +310,7 @@ export default function Home() {
               className="pointer-events-none absolute top-1/3 left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-accent-2/10 blur-3xl"
             />
             <div className="relative mx-auto max-w-6xl px-4 py-24 sm:px-6">
-              <SectionHead kicker="Services" title={services.heading} />
+              <SectionHead kicker={services.brand ? `Services · ${services.brand}` : "Services"} title={services.heading} />
               <p className="reveal -mt-6 mb-4 max-w-2xl text-lg text-mute">{services.intro}</p>
               {services.earlyBird && (
                 <p className="reveal mb-10 inline-block rounded-full bg-amber-400/15 px-4 py-1.5 text-sm font-semibold text-amber-300">
