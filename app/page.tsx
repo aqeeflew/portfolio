@@ -2,6 +2,7 @@ import { site, services } from "@/data/portfolio";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import RotatingRole from "@/components/RotatingRole";
+import Gallery from "@/components/Gallery";
 
 /** Text with a [placeholder] is shown in amber so it's obvious what still needs filling in. */
 function T({ children }: { children: string }) {
@@ -183,8 +184,35 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ACHIEVEMENTS */}
+        {site.achievements.length > 0 && (
+          <section id="achievements" className="border-t border-line bg-ink-2/60">
+            <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+              <SectionHead kicker="Achievements" title="Wins & highlights" />
+              <div className="grid gap-6 lg:grid-cols-2">
+                {site.achievements.map((a) => (
+                  <article key={a.title} className="card reveal flex flex-col overflow-hidden p-3">
+                    <Gallery photos={a.photos} />
+                    <div className="flex flex-1 flex-col p-4 pt-5">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                        <span className="rounded-full bg-accent/15 px-2.5 py-1 text-accent">{a.date}</span>
+                        {a.prize && (
+                          <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-amber-300">🏆 {a.prize}</span>
+                        )}
+                      </div>
+                      <h3 className="mt-3 text-xl font-bold">{a.title}</h3>
+                      <p className="mt-1 text-sm text-mute">{a.event}</p>
+                      <p className="mt-3 leading-relaxed text-slate-300">{a.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* EXPERIENCE */}
-        <section id="experience" className="border-y border-line bg-ink-2/60">
+        <section id="experience" className="border-t border-line">
           <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
             <SectionHead kicker="Journey" title="Experience, education & certs" />
             <div className="grid gap-12 md:grid-cols-2">

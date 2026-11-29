@@ -57,9 +57,9 @@ export const site = {
 
   projects: [
     {
-      title: "Secure Cloud Storage with AI Malware Analyzer",
+      title: "Cloudie — Secure Cloud Storage with AI Malware Analyzer",
       description:
-        "Final Year Project. A cloud storage platform that AES-encrypts user files to protect data at rest and in transit, with an AI-based malware analyzer that scans every upload and flags malicious files before they're stored.",
+        "Final Year Project. A triple-layered secure cloud storage platform that AES-encrypts user files to protect data at rest and in transit, with an AI-based malware analyzer that scans every upload and flags malicious files before they're stored. Won 3rd place at i-Hack 2026 and was showcased at NEXSEC 2026.",
       tags: ["AES Encryption", "AI", "Cloud", "FYP"],
       live: "",
       code: "",
@@ -113,7 +113,37 @@ export const site = {
       title: "Bachelor of Computer Science (Hons.) Netcentric Computing",
       org: "Universiti Teknologi MARA (UiTM), Shah Alam",
       period: "Expected 2027",
-      points: ["CGPA 3.58 / 4.00", "3rd Place, i-Hack Pitching Competition (Nov 2026)"],
+      points: ["CGPA 3.58 / 4.00"],
+    },
+  ],
+
+  // Gambar dalam public/achievements/. `credit` keluar sebagai kapsyen kecil.
+  achievements: [
+    {
+      title: "2nd Runner-Up (3rd Place) — i-Hack 2026 Pitching Competition",
+      event: "i-Hack 2026 · UiTM Shah Alam",
+      date: "17 Nov 2026",
+      prize: "RM700",
+      description:
+        "Pitched Cloudie, a triple-layered secure cloud storage platform with AES encryption and AI malware analysis, to a judging panel at the i-Hack 2026 Pitching Competition, sponsored by Sapura and Velum.",
+      photos: [
+        { src: "/achievements/ihack-award.webp", alt: "Receiving the 2nd Runner-Up prize on stage at i-Hack 2026", credit: "" },
+        { src: "/achievements/ihack-pitch.webp", alt: "Pitching Cloudie to the judges at i-Hack 2026", credit: "" },
+        { src: "/achievements/ihack-banner.webp", alt: "Aqeef beside the i-Hack 2026 Pitching Competition banner", credit: "" },
+      ],
+    },
+    {
+      title: "Innovation Showcase Consolation Prize — NEXSEC 2026",
+      event: "NEXSEC 2026 by MCMC · MITEC, Kuala Lumpur",
+      date: "25–26 Nov 2026",
+      prize: "RM250",
+      description:
+        "Showcased Cloudie at Malaysia's national cybersecurity summit and presented the project to the Minister of Communications, YB Fahmi Fadzil.",
+      photos: [
+        { src: "/achievements/nexsec-minister.webp", alt: "Presenting Cloudie to Communications Minister YB Fahmi Fadzil at NEXSEC 2026", credit: "Photo: BERNAMA" },
+        { src: "/achievements/nexsec-prize.webp", alt: "Holding the NEXSEC 2026 Innovation Showcase consolation prize", credit: "" },
+        { src: "/achievements/nexsec-stage.webp", alt: "Aqeef at the NEXSEC 2026 main stage", credit: "" },
+      ],
     },
   ],
 
