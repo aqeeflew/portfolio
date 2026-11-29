@@ -131,10 +131,10 @@ export default function IdBadge({ photo, fullName, title, subtitle, idNo, locati
               </span>
             ))}
           </p>
-          <div className="relative mx-5 mt-4 overflow-hidden rounded-xl ring-1 ring-white/10">
+          <div className="relative mx-5 mt-4 overflow-hidden rounded-xl bg-ink ring-2 ring-accent/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo} alt={fullName} draggable={false} className="aspect-[3/4] w-full object-cover" />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
             <span className="absolute bottom-2 left-2 rounded bg-black/50 px-1.5 py-0.5 font-mono text-[9px] text-accent backdrop-blur">
               ● ONLINE
             </span>
