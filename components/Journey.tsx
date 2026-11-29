@@ -2,8 +2,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { lenis } from "@/components/SmoothScroll";
 
-type Step = { when: string; chapter: string; title: string; text: string; photo: string; tags: string[] };
+type Step = { when: string; chapter: string; title: string; text: string; photo: string; photoPos?: string; tags: string[] };
 
 const ICONS = ["🎓", "🛡️", "🏆", "🎤"];
 
@@ -24,14 +25,16 @@ export default function Journey({ steps }: { steps: Step[] }) {
 
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const t = track.current!;
-      const distance = () => t.scrollWidth - window.innerWidth;
+      // Measure to the last panel's left edge: parallax transforms inflate scrollWidth
+      const panels = t.querySelectorAll<HTMLElement>("[data-panel]");
+      const distance = () => panels[panels.length - 1].offsetLeft;
       const tween = gsap.to(t, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
           trigger: el,
           pin: true,
-          scrub: 0.6,
+          scrub: 1,
           start: "top top",
           end: () => `+=${distance()}`,
           invalidateOnRefresh: true,
@@ -44,6 +47,21 @@ export default function Journey({ steps }: { steps: Step[] }) {
           },
         },
       });
+      // Settle on a whole chapter once scrolling stops, so nothing rests half-cut.
+      // Leaning toward the scroll direction makes a small flick move one chapter.
+      const st = tween.scrollTrigger!;
+      const settle = () => {
+        if (st.progress <= 0 || st.progress >= 1) return;
+        const n = steps.length - 1;
+        const f = st.progress * n;
+        const idx = st.direction > 0 ? Math.min(n, Math.floor(f + 0.75)) : Math.max(0, Math.ceil(f - 0.75));
+        const y = st.start + (idx / n) * (st.end - st.start);
+        if (Math.abs(y - window.scrollY) < 2) return;
+        if (lenis) lenis.scrollTo(y, { duration: 0.9, easing: (t) => 1 - Math.pow(1 - t, 3) });
+        else window.scrollTo({ top: y, behavior: "smooth" });
+      };
+      ScrollTrigger.addEventListener("scrollEnd", settle);
+
       // Animate each panel's contents as it slides into view
       t.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
         gsap.from(panel.querySelectorAll("[data-pop]"), {
@@ -74,6 +92,7 @@ export default function Journey({ steps }: { steps: Step[] }) {
             { xPercent: -30, ease: "none", scrollTrigger: { trigger: panel, containerAnimation: tween, start: "left right", end: "right left", scrub: true } }
           );
       });
+      return () => ScrollTrigger.removeEventListener("scrollEnd", settle);
     });
 
     mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
@@ -93,19 +112,19 @@ export default function Journey({ steps }: { steps: Step[] }) {
   }, [steps.length]);
 
   return (
-    <section ref={root} id="journey" className="relative overflow-hidden border-t border-line bg-[#070b17] lg:h-screen">
+    <section ref={root} id="journey" className="relative overflow-hidden border-t border-line bg-[#070b17] lg:flex lg:h-screen lg:flex-col">
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{ backgroundImage: "linear-gradient(#34d399 1px,transparent 1px),linear-gradient(90deg,#34d399 1px,transparent 1px)", backgroundSize: "48px 48px" }} />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-24 sm:px-6 lg:absolute lg:inset-x-0 lg:top-0 lg:pt-24">
+      <div className="relative mx-auto w-full max-w-6xl shrink-0 px-4 pt-24 sm:px-6 lg:pt-[5.5rem]">
         <p className="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">Journey</p>
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">From student to the national stage</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl">From student to the national stage</h2>
         <p className="mt-2 hidden text-sm text-mute lg:block">Keep scrolling ↓ the story moves sideways</p>
       </div>
 
       <div
         ref={track}
-        className="relative flex flex-col gap-16 px-4 pt-12 pb-24 sm:px-6 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-0 lg:px-0 lg:pt-28 lg:pb-16"
+        className="relative flex flex-col gap-16 px-4 pt-12 pb-24 sm:px-6 lg:min-h-0 lg:w-max lg:flex-1 lg:flex-row lg:items-stretch lg:gap-0 lg:px-0 lg:pt-4 lg:pb-24"
       >
         {steps.map((s, i) => (
           <article
@@ -120,14 +139,14 @@ export default function Journey({ steps }: { steps: Step[] }) {
             >
               0{i + 1}
             </span>
-            <div className={`relative grid items-center gap-8 lg:max-w-5xl ${s.photo ? "lg:grid-cols-[1.1fr_1fr]" : "lg:grid-cols-[auto_1fr]"}`}>
+            <div className={`relative grid w-full items-center gap-8 lg:max-w-5xl lg:gap-12 ${s.photo ? "lg:grid-cols-[1.1fr_1fr]" : "lg:grid-cols-[auto_1fr]"}`}>
               {s.photo ? (
                 <div data-pop className="overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-2xl shadow-accent/10">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img data-photo src={s.photo} alt={s.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img data-photo src={s.photo} alt={s.title} loading="lazy" style={{ objectPosition: s.photoPos ?? "50% 50%" }} className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[min(52vh,27rem)]" />
                 </div>
               ) : (
-                <div data-pop className="grid h-28 w-28 place-items-center rounded-3xl bg-gradient-to-br from-accent/30 to-accent-2/10 text-6xl ring-1 ring-accent/30 lg:h-56 lg:w-56 lg:text-8xl">
+                <div data-pop className="grid h-28 w-28 place-items-center rounded-3xl bg-gradient-to-br from-accent/30 to-accent-2/10 text-6xl ring-1 ring-accent/30 lg:h-48 lg:w-48 lg:text-8xl">
                   {ICONS[i % ICONS.length]}
                 </div>
               )}
@@ -136,8 +155,8 @@ export default function Journey({ steps }: { steps: Step[] }) {
                   {s.when} · Chapter {i + 1}
                 </p>
                 <p data-pop className="mt-2 text-sm font-bold tracking-[0.3em] text-mute uppercase">{s.chapter}</p>
-                <h3 data-pop className="mt-2 text-3xl font-extrabold tracking-tight lg:text-5xl">{s.title}</h3>
-                <p data-pop className="mt-4 text-lg leading-relaxed text-slate-300">{s.text}</p>
+                <h3 data-pop className="mt-2 text-3xl font-extrabold tracking-tight lg:text-4xl xl:text-5xl">{s.title}</h3>
+                <p data-pop className="mt-4 text-lg leading-relaxed text-slate-300 lg:text-base xl:text-lg">{s.text}</p>
                 <div data-pop className="mt-5 flex flex-wrap gap-2">
                   {s.tags.map((t) => (
                     <span key={t} className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">

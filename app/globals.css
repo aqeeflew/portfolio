@@ -14,6 +14,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
+/* Lenis drives the scroll; native smooth-scroll would fight it */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
   background: var(--color-ink);

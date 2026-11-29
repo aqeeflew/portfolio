@@ -143,6 +143,7 @@ export const site = {
       title: "3rd place at i-Hack 2026",
       text: "Pitched Cloudie, my triple-layered secure cloud storage with AES encryption and AI malware scanning, and walked away 2nd Runner-Up.",
       photo: "/achievements/ihack-award.webp",
+      photoPos: "50% 68%",
       tags: ["Cloudie", "RM700", "UiTM"],
     },
     {
@@ -151,6 +152,7 @@ export const site = {
       title: "Cloudie at NEXSEC 2026",
       text: "Showcased Cloudie at Malaysia's national cybersecurity summit by MCMC, presented it to the Minister of Communications, and won an Innovation Showcase prize.",
       photo: "/achievements/nexsec-prize.webp",
+      photoPos: "48% 45%",
       tags: ["MCMC", "MITEC KL", "RM250"],
     },
   ],

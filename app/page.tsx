@@ -5,6 +5,7 @@ import RotatingRole from "@/components/RotatingRole";
 import TrophyCard from "@/components/TrophyCard";
 import Journey from "@/components/Journey";
 import BootIntro from "@/components/BootIntro";
+import SmoothScroll from "@/components/SmoothScroll";
 import NetworkBg from "@/components/NetworkBg";
 import Terminal from "@/components/Terminal";
 import Fx from "@/components/Fx";
@@ -39,6 +40,7 @@ const initials = site.name.slice(0, 2).toUpperCase();
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <BootIntro name={site.fullName} />
       <Nav name={site.name} showServices={services.show} />
       <Reveal />
