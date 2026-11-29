@@ -2,7 +2,9 @@ import { site, services } from "@/data/portfolio";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import RotatingRole from "@/components/RotatingRole";
-import Gallery from "@/components/Gallery";
+import TrophyCard from "@/components/TrophyCard";
+import Journey from "@/components/Journey";
+import BootIntro from "@/components/BootIntro";
 import NetworkBg from "@/components/NetworkBg";
 import Terminal from "@/components/Terminal";
 import Fx from "@/components/Fx";
@@ -37,6 +39,7 @@ const initials = site.name.slice(0, 2).toUpperCase();
 export default function Home() {
   return (
     <>
+      <BootIntro name={site.fullName} />
       <Nav name={site.name} showServices={services.show} />
       <Reveal />
       <Fx />
@@ -151,6 +154,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* JOURNEY (scroll story) */}
+        {site.journey.length > 0 && <Journey steps={site.journey} />}
+
         {/* SKILLS */}
         <section id="skills" className="border-y border-line bg-ink-2/60">
           <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
@@ -218,22 +224,10 @@ export default function Home() {
           <section id="achievements" className="border-t border-line bg-ink-2/60">
             <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
               <SectionHead kicker="Achievements" title="Wins & highlights" />
+              <p className="reveal -mt-6 mb-10 text-mute">Tap a trophy to reveal the story 🎉</p>
               <div className="grid gap-6 lg:grid-cols-2">
-                {site.achievements.map((a) => (
-                  <article key={a.title} className="card reveal flex flex-col overflow-hidden p-3">
-                    <Gallery photos={a.photos} />
-                    <div className="flex flex-1 flex-col p-4 pt-5">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                        <span className="rounded-full bg-accent/15 px-2.5 py-1 text-accent">{a.date}</span>
-                        {a.prize && (
-                          <span className="rounded-full bg-amber-400/15 px-2.5 py-1 text-amber-300">🏆 {a.prize}</span>
-                        )}
-                      </div>
-                      <h3 className="mt-3 text-xl font-bold">{a.title}</h3>
-                      <p className="mt-1 text-sm text-mute">{a.event}</p>
-                      <p className="mt-3 leading-relaxed text-slate-300">{a.description}</p>
-                    </div>
-                  </article>
+                {site.achievements.map((a, i) => (
+                  <TrophyCard key={a.title} a={a} index={i} />
                 ))}
               </div>
             </div>

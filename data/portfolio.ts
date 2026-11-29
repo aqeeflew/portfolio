@@ -119,6 +119,42 @@ export const site = {
     },
   ],
 
+  // Scroll story kat section "Journey" (susun ikut masa)
+  journey: [
+    {
+      when: "2024 — 2025",
+      chapter: "The Builder",
+      title: "Leading the Netcentric Computing Club",
+      text: "Computer Science (Netcentric Computing) at UiTM Shah Alam. Elected President of the Netcentric Computing Club, where I learned to lead a team and organise events for fellow students.",
+      photo: "",
+      tags: ["UiTM", "Leadership", "CGPA 3.58"],
+    },
+    {
+      when: "2026",
+      chapter: "The Defender",
+      title: "SOC Analyst Intern at Sakra Edutech",
+      text: "Into the SOC: deploying Wazuh SIEM for MySecureSME, writing MITRE ATT&CK-mapped detections, hardening networks with pfSense and earning CompTIA Security+.",
+      photo: "",
+      tags: ["Wazuh", "MITRE ATT&CK", "Security+"],
+    },
+    {
+      when: "17 Nov 2026",
+      chapter: "The Pitch",
+      title: "3rd place at i-Hack 2026",
+      text: "Pitched Cloudie, my triple-layered secure cloud storage with AES encryption and AI malware scanning, and walked away 2nd Runner-Up.",
+      photo: "/achievements/ihack-award.webp",
+      tags: ["Cloudie", "RM700", "UiTM"],
+    },
+    {
+      when: "25–26 Nov 2026",
+      chapter: "The Stage",
+      title: "Cloudie at NEXSEC 2026",
+      text: "Showcased Cloudie at Malaysia's national cybersecurity summit by MCMC, presented it to the Minister of Communications, and won an Innovation Showcase prize.",
+      photo: "/achievements/nexsec-prize.webp",
+      tags: ["MCMC", "MITEC KL", "RM250"],
+    },
+  ],
+
   // Gambar dalam public/achievements/. `credit` keluar sebagai kapsyen kecil.
   achievements: [
     {

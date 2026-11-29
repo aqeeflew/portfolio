@@ -95,3 +95,24 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .grad-text { animation: none; }
 }
+
+/* Boot intro */
+html[data-booted] .boot-overlay { display: none !important; }
+.boot-line { animation: bootIn 0.25s ease-out both; }
+@keyframes bootIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+
+/* Journey progress dots */
+.journey-dot.is-active { border-color: var(--color-accent); background: var(--color-accent); box-shadow: 0 0 12px var(--color-accent); }
+
+/* Trophy flip cards */
+.flip { perspective: 1400px; }
+.flip-inner { display: grid; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+.trophy-ring { animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.trophy-float { animation: float 3.5s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .trophy-ring, .trophy-float { animation: none; } }
