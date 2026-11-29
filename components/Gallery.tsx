@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Photo = { src: string; alt: string; credit: string };
 
@@ -28,7 +29,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
         {photos.map((p, i) => (
           <button
             key={p.src}
-            onClick={() => setOpen(i)}
+            onClick={(e) => { e.stopPropagation(); setOpen(i); }}
             className={`group relative overflow-hidden rounded-xl bg-white/5 ${
               i === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/3]"
             }`}
@@ -49,7 +50,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
         ))}
       </div>
 
-      {open !== null && (
+      {open !== null && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -95,7 +96,8 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
               ))}
             </div>
           )}
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
