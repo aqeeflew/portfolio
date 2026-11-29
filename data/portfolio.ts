@@ -21,7 +21,9 @@ export const site = {
   // CV: letak fail dalam public/ (cth public/Aqeef-Resume.pdf) dan set "/Aqeef-Resume.pdf".
   // Pastikan versi tanpa section References (ada no. telefon & email orang lain).
   resumeUrl: "",
-  avatar: "", // cth "/me.jpg" (letak dalam public/). Kosong = tunjuk huruf awal
+  avatar: "/profile.webp", // gambar dalam ID badge (public/profile.webp). Kosong = tunjuk huruf awal
+  // Teks atas ID badge kat section About
+  badge: { title: "SOC Analyst", subtitle: "Cybersecurity · UiTM Shah Alam", idNo: "ID-SY0-701" },
   availableForWork: true,
   availabilityText: "Open to cybersecurity roles & web projects",
 

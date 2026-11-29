@@ -6,6 +6,7 @@ import Gallery from "@/components/Gallery";
 import NetworkBg from "@/components/NetworkBg";
 import Terminal from "@/components/Terminal";
 import Fx from "@/components/Fx";
+import IdBadge from "@/components/IdBadge";
 
 /** Text with a [placeholder] is shown in amber so it's obvious what still needs filling in. */
 function T({ children }: { children: string }) {
@@ -109,19 +110,23 @@ export default function Home() {
         {/* ABOUT */}
         <section id="about" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="About" title="A bit about me" />
-          <div className="grid gap-10 md:grid-cols-[1fr_1.6fr]">
+          <div className="grid items-start gap-10 md:grid-cols-[1fr_1.6fr]">
             <div className="reveal">
-              <div className="card grid aspect-square max-w-[12rem] md:max-w-xs place-items-center overflow-hidden">
-                {site.avatar ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={site.avatar} alt={site.name} className="h-full w-full object-cover" />
-                ) : (
+              {site.avatar ? (
+                <IdBadge
+                  photo={site.avatar}
+                  fullName={site.fullName}
+                  title={site.badge.title}
+                  subtitle={site.badge.subtitle}
+                  idNo={site.badge.idNo}
+                  location={site.location}
+                />
+              ) : (
+                <div className="card grid aspect-square max-w-[12rem] place-items-center md:max-w-xs">
                   <span className="grad-text text-7xl font-extrabold">{initials}</span>
-                )}
-              </div>
-              <p className="mt-4 text-sm text-mute">
-                📍 <T>{site.location}</T>
-              </p>
+                </div>
+              )}
+              <p className="mt-2 text-center text-xs text-mute">{site.avatar ? "Grab the badge and swing it ↔" : ""}</p>
             </div>
             <div>
               <div className="space-y-4 text-lg leading-relaxed text-slate-300">
