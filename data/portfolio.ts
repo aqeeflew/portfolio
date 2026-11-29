@@ -126,7 +126,8 @@ export const site = {
       chapter: "The Builder",
       title: "Leading the Netcentric Computing Club",
       text: "Computer Science (Netcentric Computing) at UiTM Shah Alam. Elected President of the Netcentric Computing Club, where I learned to lead a team and organise events for fellow students.",
-      photo: "",
+      photo: "/achievements/club-module-teaching.webp",
+      photoPos: "50% 72%",
       tags: ["UiTM", "Leadership", "CGPA 3.58"],
     },
     {
@@ -134,7 +135,8 @@ export const site = {
       chapter: "The Defender",
       title: "SOC Analyst Intern at Sakra Edutech",
       text: "Into the SOC: deploying Wazuh SIEM for MySecureSME, writing MITRE ATT&CK-mapped detections, hardening networks with pfSense and earning CompTIA Security+.",
-      photo: "",
+      photo: "/achievements/sakra-intern.webp",
+      photoPos: "50% 35%",
       tags: ["Wazuh", "MITRE ATT&CK", "Security+"],
     },
     {
