@@ -25,11 +25,12 @@ export default function Nav({ name, showServices }: { name: string; showServices
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled || open ? "border-b border-line bg-ink/80 backdrop-blur-md" : ""
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-300 ${scrolled || open ? "px-3 pt-3" : ""}`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className={`mx-auto max-w-6xl transition-[background-color,border-color,border-radius,box-shadow] duration-300 ${
+          scrolled || open ? "glass-nav rounded-2xl" : "border border-transparent"
+        }`}>
+      <nav className="flex h-16 items-center justify-between px-4 sm:px-6">
         <a href="#top" className="text-lg font-extrabold tracking-tight">
           {name}
           <span className="text-accent">.</span>
@@ -72,6 +73,7 @@ export default function Nav({ name, showServices }: { name: string; showServices
           ))}
         </div>
       )}
+      </div>
     </header>
   );
 }
