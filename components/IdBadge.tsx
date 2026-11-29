@@ -90,16 +90,16 @@ export default function IdBadge({ photo, fullName, title, subtitle, idNo, locati
   const strapText = "AQEEF · SOC · SECURITY+ · ".repeat(6);
 
   return (
-    <div className="relative mx-auto h-[33rem] w-full max-w-[19rem] select-none" style={{ perspective: "1000px" }}>
+    <div className="relative mx-auto h-[42rem] w-full max-w-[18rem] select-none" style={{ perspective: "1000px" }}>
       <div
         ref={rig}
-        className="absolute top-0 left-1/2 -ml-[8.5rem] flex w-[17rem] cursor-grab touch-none flex-col items-center"
+        className="absolute top-0 left-1/2 -ml-[7.5rem] flex w-[15rem] cursor-grab touch-pan-y flex-col items-center"
         style={{ transformOrigin: "50% 0" }}
         aria-label="ID badge — drag to swing"
         role="img"
       >
         {/* Lanyard strap */}
-        <div className="relative h-36 w-7 overflow-hidden bg-gradient-to-b from-transparent via-accent to-accent-2 shadow-lg">
+        <div className="relative h-28 w-7 overflow-hidden bg-gradient-to-b from-transparent via-accent to-accent-2 shadow-lg">
           <span
             className="absolute inset-x-0 top-1 font-mono text-[9px] font-bold tracking-[0.25em] whitespace-nowrap text-ink/80"
             style={{ writingMode: "vertical-rl" }}
