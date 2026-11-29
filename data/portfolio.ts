@@ -9,43 +9,69 @@
 
 export const site = {
   name: "Aqeef",
+  fullName: "Muhammad Aqeef bin Azhar",
   // Tajuk yang bertukar-tukar dalam hero
-  roles: ["Web Developer", "Portfolio Website Builder", "[Tajuk lain]"],
+  roles: ["SOC Analyst Intern", "Cybersecurity Student", "Web Developer"],
   tagline:
-    "I build clean, fast and modern websites — and I help students, fresh grads and freelancers in Malaysia get a portfolio that actually gets them noticed.",
-  location: "[Bandar], Malaysia",
-  email: "[you@example.com]",
-  // Nombor WhatsApp format antarabangsa tanpa + atau sengkang, cth "60123456789"
-  whatsapp: "",
-  resumeUrl: "", // cth "/resume.pdf" (letak fail dalam folder public/). Kosong = butang disorok
+    "CompTIA Security+ certified Computer Science student at UiTM. I monitor, detect and respond to threats as a SOC intern — and on the side, I build fast, modern portfolio websites.",
+  location: "Shah Alam, Selangor",
+  email: "aqeef1303@gmail.com",
+  // Nombor WhatsApp format antarabangsa tanpa + atau sengkang. Kosongkan "" kalau tak nak tunjuk.
+  whatsapp: "60104264417",
+  // CV: letak fail dalam public/ (cth public/Aqeef-Resume.pdf) dan set "/Aqeef-Resume.pdf".
+  // Pastikan versi tanpa section References (ada no. telefon & email orang lain).
+  resumeUrl: "",
   avatar: "", // cth "/me.jpg" (letak dalam public/). Kosong = tunjuk huruf awal
   availableForWork: true,
+  availabilityText: "Open to cybersecurity roles & web projects",
 
   socials: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/aqeefazhar" },
     { label: "GitHub", url: "https://github.com/aqeeflew" },
-    { label: "LinkedIn", url: "" }, // [link LinkedIn]
     { label: "Instagram", url: "" }, // [link Instagram]
   ],
 
   about: [
-    "Hi! I'm Aqeef — a self-driven developer who loves building things for the web. I enjoy the whole journey: sketching an idea, writing the code and polishing the details until it feels just right.",
-    "[Tulis 2-3 ayat tentang latar belakang: belajar apa / di mana, macam mana mula minat tech, dan apa yang awak cari sekarang.]",
-    "[Hobi atau minat luar coding — cth futsal, gaming, fotografi.]",
+    "Hi! I'm Aqeef — a final-year Computer Science (Netcentric Computing) student at UiTM Shah Alam and a Security Operations Center (SOC) intern at Sakra Edutech.",
+    "Day to day I work hands-on with SIEM (Wazuh), firewalls (pfSense), reverse proxies (Nginx) and virtualisation (Proxmox VE) — writing detection rules mapped to MITRE ATT&CK, triaging alerts and keeping networks segmented. I'm looking for a cybersecurity role in security operations and infrastructure.",
+    "Outside security, I love building for the web, so I also design and build portfolio websites for students, fresh grads and freelancers.",
   ],
 
   stats: [
-    { value: "[X]+", label: "Years building" },
-    { value: "[X]+", label: "Projects shipped" },
-    { value: "[X]+", label: "Happy clients" },
+    { value: "3.58", label: "CGPA at UiTM" },
+    { value: "4", label: "Certifications" },
+    { value: "3rd", label: "i-Hack Pitching 2026" },
   ],
 
   skills: [
-    { group: "Frontend", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"] },
-    { group: "Backend & Data", items: ["Node.js", "Supabase", "PostgreSQL", "REST APIs"] },
-    { group: "Deploy & Tools", items: ["Git & GitHub", "Cloudflare Pages", "Vercel", "Figma", "VS Code"] },
+    {
+      group: "Security Operations",
+      items: ["SIEM monitoring", "Alert triage", "Log analysis", "Incident response", "Detection engineering", "MITRE ATT&CK", "Threat hunting", "Incident reporting"],
+    },
+    { group: "Security Tools", items: ["Wazuh", "Sysmon", "pfSense", "Kali Linux"] },
+    { group: "Networking", items: ["TCP/IP", "Network segmentation", "NAT", "Reverse proxy (Nginx)"] },
+    { group: "Systems", items: ["Linux (Ubuntu)", "Windows", "Windows Event Logs", "Proxmox VE", "Docker"] },
+    { group: "Programming", items: ["C++", "PowerShell", "JavaScript", "SQL", "Git & GitHub"] },
+    { group: "Web", items: ["React", "Next.js", "Tailwind CSS", "Cloudflare Pages"] },
   ],
 
   projects: [
+    {
+      title: "Secure Cloud Storage with AI Malware Analyzer",
+      description:
+        "Final Year Project. A cloud storage platform that AES-encrypts user files to protect data at rest and in transit, with an AI-based malware analyzer that scans every upload and flags malicious files before they're stored.",
+      tags: ["AES Encryption", "AI", "Cloud", "FYP"],
+      live: "",
+      code: "",
+    },
+    {
+      title: "MySecureSME — SOC Monitoring",
+      description:
+        "At Sakra Edutech: deployed and administered Wazuh 4.x SIEM for a SOC platform serving Malaysian SMEs. Wrote custom MITRE ATT&CK-mapped rules for SSH brute force, failed logons, lockouts and PowerShell execution, and automated agent rollout with PowerShell.",
+      tags: ["Wazuh", "Sysmon", "MITRE ATT&CK", "PowerShell"],
+      live: "",
+      code: "",
+    },
     {
       title: "Personal Portfolio",
       description:
@@ -54,56 +80,51 @@ export const site = {
       live: "",
       code: "https://github.com/aqeeflew/portfolio",
     },
-    {
-      title: "[Projek Dua]",
-      description:
-        "[Terangkan projek: apa dia buat, masalah apa dia selesaikan, peranan awak, dan hasilnya.]",
-      tags: ["[Tech]", "[Tech]"],
-      live: "",
-      code: "",
-    },
-    {
-      title: "[Projek Tiga / Website Klien]",
-      description:
-        "[Website portfolio yang awak buat untuk kawan atau klien pertama — bagus untuk tunjuk kerja sebenar.]",
-      tags: ["Next.js", "Tailwind CSS"],
-      live: "",
-      code: "",
-    },
   ],
 
   experience: [
     {
-      title: "Founder & Web Developer",
-      org: "[Nama bisnes portfolio website]",
+      title: "SOC Analyst Intern (Industrial Trainee)",
+      org: "Sakra Edutech (M) Sdn. Bhd. · Petaling Jaya",
       period: "2026 — Present",
       points: [
-        "Design and build portfolio websites for students, fresh grads, freelancers and creatives.",
-        "[Pencapaian — cth bilangan klien, projek yang awak bangga.]",
+        "Deployed and administered Wazuh 4.x SIEM for MySecureSME; enrolled Linux and Windows agents and troubleshot log ingestion.",
+        "Wrote custom Wazuh rules mapped to MITRE ATT&CK for Sysmon events, SSH brute force, Windows failed logons, account lockouts and PowerShell execution.",
+        "Configured pfSense firewall rules and network segmentation, set up an Nginx reverse proxy and resolved NAT reflection issues.",
+        "Automated Windows agent deployment and removal with PowerShell; built Proxmox VE VMs for security tooling and contributed to a Docker-based Wazuh REST API.",
       ],
     },
     {
-      title: "[Jawatan / Internship]",
-      org: "[Syarikat]",
-      period: "[Tahun — Tahun]",
-      points: ["[Apa yang awak buat dan impaknya.]"],
+      title: "Founder & Web Developer",
+      org: "[Nama bisnes portfolio website]",
+      period: "2026 — Present",
+      points: ["Design and build portfolio websites for students, fresh grads, freelancers and creatives."],
+    },
+    {
+      title: "President",
+      org: "Netcentric Computing Club, UiTM",
+      period: "2024 — 2025",
+      points: ["Led the club's committee and activities for Netcentric Computing students."],
     },
   ],
 
   education: [
     {
-      title: "[Kursus / Ijazah / Diploma]",
-      org: "[Universiti / Kolej]",
-      period: "[Tahun — Tahun]",
-      points: ["[Subjek berkaitan, anugerah, atau aktiviti.]"],
+      title: "Bachelor of Computer Science (Hons.) Netcentric Computing",
+      org: "Universiti Teknologi MARA (UiTM), Shah Alam",
+      period: "Expected 2027",
+      points: ["CGPA 3.58 / 4.00", "3rd Place, i-Hack Pitching Competition (Nov 2026)"],
     },
+  ],
+
+  certifications: [
+    { name: "CompTIA Security+ (SY0-701)", issuer: "CompTIA", year: "Feb 2026 · valid to Feb 2029" },
+    { name: "HCIA-Cloud Service V3.5", issuer: "Huawei ICT Academy", year: "2026" },
+    { name: "HCIA-Big Data V3.5", issuer: "Huawei ICT Academy", year: "2026" },
+    { name: "Introduction to IoT and Digital Transformation", issuer: "Cisco Networking Academy", year: "2025" },
   ],
 };
 
-/*
- * Servis: website portfolio untuk orang lain.
- * Harga ikut business plan v1. Set `show: false` kalau nak sorok section ni.
- */
 export const services = {
   show: true,
   heading: "Need a portfolio like this?",

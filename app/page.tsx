@@ -45,7 +45,7 @@ export default function Home() {
           <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-4 pt-24 pb-16 sm:px-6">
             {site.availableForWork && (
               <p className="reveal mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-mute">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> Available for projects
+                <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> {site.availabilityText}
               </p>
             )}
             <h1 className="reveal text-5xl font-extrabold tracking-tight sm:text-7xl">
@@ -186,7 +186,7 @@ export default function Home() {
         {/* EXPERIENCE */}
         <section id="experience" className="border-y border-line bg-ink-2/60">
           <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-            <SectionHead kicker="Journey" title="Experience & education" />
+            <SectionHead kicker="Journey" title="Experience, education & certs" />
             <div className="grid gap-12 md:grid-cols-2">
               {[
                 { label: "Experience", items: site.experience },
@@ -220,6 +220,29 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            {site.certifications.length > 0 && (
+              <div className="mt-16">
+                <h3 className="reveal mb-6 text-lg font-bold text-mute">Certifications</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {site.certifications.map((c) => (
+                    <div key={c.name} className="card reveal flex items-start gap-4 p-5">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" />
+                          <path d="M9 12l2 2 4-4" />
+                        </svg>
+                      </span>
+                      <div>
+                        <p className="font-bold">{c.name}</p>
+                        <p className="text-sm text-mute">
+                          {c.issuer} · {c.year}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
@@ -307,7 +330,7 @@ export default function Home() {
                 Let&apos;s build <span className="grad-text">something</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-lg text-mute">
-                Got a project, a job opportunity, or want your own portfolio? Drop me a message — I usually reply within a day.
+                Hiring for a security role, got a project, or want your own portfolio? Drop me a message — I usually reply within a day.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a

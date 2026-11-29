@@ -6,7 +6,7 @@ import { site } from "@/data/portfolio";
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Web Developer & Portfolio Websites`,
+  title: `${site.fullName} — Cybersecurity & Web`,
   description: site.tagline,
 };
 
