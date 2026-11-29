@@ -81,7 +81,8 @@ export default function Home() {
               {site.resumeUrl && (
                 <a
                   href={site.resumeUrl}
-                  className="rounded-full px-6 py-3 font-semibold text-mute transition hover:text-white"
+                  download
+                  className="rounded-full px-6 py-3 font-semibold text-mute underline-offset-4 transition hover:text-white hover:underline"
                 >
                   Download CV ↓
                 </a>
