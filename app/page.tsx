@@ -111,7 +111,7 @@ export default function Home() {
         <section id="about" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="About" title="A bit about me" />
           <div className="grid items-start gap-10 md:grid-cols-[1fr_1.6fr]">
-            <div className="reveal">
+            <div className="reveal relative z-20">
               {site.avatar ? (
                 <IdBadge
                   photo={site.avatar}
@@ -126,7 +126,7 @@ export default function Home() {
                   <span className="grad-text text-7xl font-extrabold">{initials}</span>
                 </div>
               )}
-              <p className="mt-2 text-center text-xs text-mute">{site.avatar ? "Grab the badge and swing it ↔" : ""}</p>
+              <p className="mt-2 text-center text-xs text-mute">{site.avatar ? "Grab the badge and pull it around ✋" : ""}</p>
             </div>
             <div>
               <div className="space-y-4 text-lg leading-relaxed text-slate-300">
