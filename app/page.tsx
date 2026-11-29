@@ -3,6 +3,9 @@ import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import RotatingRole from "@/components/RotatingRole";
 import Gallery from "@/components/Gallery";
+import NetworkBg from "@/components/NetworkBg";
+import Terminal from "@/components/Terminal";
+import Fx from "@/components/Fx";
 
 /** Text with a [placeholder] is shown in amber so it's obvious what still needs filling in. */
 function T({ children }: { children: string }) {
@@ -19,7 +22,7 @@ function SectionHead({ kicker, title }: { kicker: string; title: string }) {
   return (
     <div className="reveal mb-10">
       <p className="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">{kicker}</p>
-      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
+      <h2 data-scramble className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
     </div>
   );
 }
@@ -35,15 +38,18 @@ export default function Home() {
     <>
       <Nav name={site.name} showServices={services.show} />
       <Reveal />
+      <Fx />
 
       <main id="top" className="overflow-x-hidden">
         {/* HERO */}
-        <section className="relative">
+        <section className="relative overflow-hidden">
+          <NetworkBg />
           <div
             aria-hidden
             className="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/25 via-accent-2/10 to-transparent blur-3xl"
           />
-          <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-4 pt-24 pb-16 sm:px-6">
+          <div className="relative mx-auto grid min-h-[92vh] max-w-6xl items-center gap-12 px-4 pt-24 pb-16 sm:px-6 lg:grid-cols-[1.25fr_1fr]">
+            <div>
             {site.availableForWork && (
               <p className="reveal mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-mute">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-accent" /> {site.availabilityText}
@@ -80,6 +86,23 @@ export default function Home() {
                 </a>
               )}
             </div>
+            </div>
+            <div className="reveal">
+              <Terminal
+                data={{
+                  name: site.name,
+                  fullName: site.fullName,
+                  roles: site.roles,
+                  location: site.location,
+                  email: site.email,
+                  skills: site.skills,
+                  projects: site.projects.map((p) => p.title),
+                  achievements: site.achievements.map((a) => `${a.title} (${a.date})`),
+                  certifications: site.certifications.map((c) => `${c.name} — ${c.issuer}`),
+                }}
+              />
+              <p className="mt-3 text-center text-xs text-mute">Try typing a command · click the background to spawn nodes</p>
+            </div>
           </div>
         </section>
 
@@ -111,7 +134,7 @@ export default function Home() {
               <div className="mt-10 grid grid-cols-3 gap-3">
                 {site.stats.map((s) => (
                   <div key={s.label} className="card reveal p-5">
-                    <p className="text-3xl font-extrabold">
+                    <p className="text-3xl font-extrabold" data-count={s.value}>
                       <T>{s.value}</T>
                     </p>
                     <p className="mt-1 text-sm text-mute">{s.label}</p>
@@ -148,7 +171,7 @@ export default function Home() {
           <SectionHead kicker="Projects" title="Things I've built" />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {site.projects.map((p, idx) => (
-              <article key={p.title + idx} className="card reveal group flex flex-col p-6 transition hover:-translate-y-1 hover:border-accent/40">
+              <article key={p.title + idx} data-tilt className="card reveal group flex flex-col p-6 hover:border-accent/40">
                 <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent/30 to-accent-2/20 font-bold text-accent">
                   {String(idx + 1).padStart(2, "0")}
                 </div>
@@ -293,6 +316,7 @@ export default function Home() {
                 {services.packages.map((pkg) => (
                   <div
                     key={pkg.name}
+                    data-tilt
                     className={`reveal relative flex flex-col rounded-[1.25rem] p-7 ${
                       pkg.highlight
                         ? "border-2 border-accent bg-gradient-to-b from-accent/10 to-transparent"
