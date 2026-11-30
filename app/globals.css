@@ -162,3 +162,27 @@ html[data-booted] .boot-overlay { display: none !important; }
 .trophy-float { animation: float 3.5s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .trophy-ring, .trophy-float { animation: none; } }
+
+/* Keyboard focus: one clear, on-brand ring everywhere (mouse clicks stay clean) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+input:focus-visible { outline: none; }
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  padding: 0.6rem 1.1rem;
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+.skip-link:focus-visible { transform: none; outline-color: #fff; }

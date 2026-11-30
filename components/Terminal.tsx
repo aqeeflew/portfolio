@@ -148,7 +148,7 @@ export default function Terminal({ data }: { data: Data }) {
           <button
             key={c}
             onClick={(e) => { e.stopPropagation(); run(c); }}
-            className="rounded-md border border-line bg-white/5 px-2 py-1 text-xs text-mute transition hover:border-accent/50 hover:text-accent"
+            className="min-h-8 rounded-md border border-line bg-white/5 px-2.5 py-1 text-xs text-mute transition hover:border-accent/50 hover:text-accent"
           >
             {c}
           </button>

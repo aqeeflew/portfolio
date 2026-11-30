@@ -34,12 +34,17 @@ function SectionHead({ kicker, title }: { kicker: string; title: string }) {
 const whatsappUrl = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi ${site.name}! Saya berminat nak buat website portfolio.`)}`
   : "";
+const waFor = (pkg: string) =>
+  site.whatsapp
+    ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi ${site.name}! Saya berminat dengan pakej ${pkg} untuk website portfolio.`)}`
+    : "";
 const socials = site.socials.filter((s) => s.url);
 const initials = site.name.slice(0, 2).toUpperCase();
 
 export default function Home() {
   return (
     <>
+      <a href="#about" className="skip-link">Skip to content</a>
       <div aria-hidden className="ambient" />
       <SmoothScroll />
       <BootIntro name={site.fullName} />
@@ -69,17 +74,17 @@ export default function Home() {
               <RotatingRole roles={site.roles} />
             </p>
             <p className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-mute">{site.tagline}</p>
-            <div className="reveal mt-10 flex flex-wrap gap-3">
+            <div className="reveal mt-10 grid gap-3 sm:flex sm:flex-wrap">
               <a
                 href="#projects"
-                className="rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:brightness-110"
+                className="rounded-full bg-accent px-6 py-3 text-center font-semibold text-ink transition hover:brightness-110"
               >
                 View my work
               </a>
               {services.show && (
                 <a
                   href="#services"
-                  className="rounded-full border border-line bg-white/5 px-6 py-3 font-semibold transition hover:bg-white/10"
+                  className="rounded-full border border-line bg-white/5 px-6 py-3 text-center font-semibold transition hover:bg-white/10"
                 >
                   Get your own portfolio
                 </a>
@@ -88,7 +93,7 @@ export default function Home() {
                 <a
                   href={site.resumeUrl}
                   download
-                  className="rounded-full px-6 py-3 font-semibold text-mute underline-offset-4 transition hover:text-white hover:underline"
+                  className="rounded-full px-6 py-3 text-center font-semibold text-mute underline-offset-4 transition hover:text-white hover:underline"
                 >
                   Download CV ↓
                 </a>
@@ -109,7 +114,7 @@ export default function Home() {
                   certifications: site.certifications.map((c) => `${c.name} — ${c.issuer}`),
                 }}
               />
-              <p className="mt-3 text-center text-xs text-mute">Try typing a command · click the background to spawn nodes</p>
+              <p className="mt-3 text-center text-xs text-mute">Type a command or tap a chip · click the background to spawn nodes</p>
             </div>
           </div>
         </section>
@@ -240,7 +245,7 @@ export default function Home() {
         {/* EXPERIENCE */}
         <section id="experience" className="border-t border-line">
           <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-            <SectionHead kicker="Journey" title="Experience, education & certs" />
+            <SectionHead kicker="Experience" title="Experience, education & certs" />
             <div className="grid gap-12 md:grid-cols-2">
               {[
                 { label: "Experience", items: site.experience },
@@ -345,8 +350,9 @@ export default function Home() {
                       ))}
                     </ul>
                     <a
-                      href={whatsappUrl || "#contact"}
+                      href={waFor(pkg.name) || "#contact"}
                       target={whatsappUrl ? "_blank" : undefined}
+                      aria-label={`Choose ${pkg.name} (${pkg.price}) on WhatsApp`}
                       rel="noreferrer"
                       className={`mt-7 rounded-full px-5 py-3 text-center font-semibold transition ${
                         pkg.highlight ? "bg-accent text-ink hover:brightness-110" : "border border-line hover:bg-white/5"
@@ -392,7 +398,10 @@ export default function Home() {
                   href={site.email.includes("[") ? "#contact" : `mailto:${site.email}`}
                   className="rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:brightness-110"
                 >
-                  ✉️ <T>{site.email}</T>
+                  <span className="inline-flex items-center gap-2">
+                    <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                    <T>{site.email}</T>
+                  </span>
                 </a>
                 {whatsappUrl && (
                   <a
@@ -401,14 +410,17 @@ export default function Home() {
                     rel="noreferrer"
                     className="rounded-full border border-line bg-white/5 px-6 py-3 font-semibold transition hover:bg-white/10"
                   >
-                    💬 WhatsApp
+                    <span className="inline-flex items-center gap-2">
+                      <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z" /></svg>
+                      WhatsApp
+                    </span>
                   </a>
                 )}
               </div>
               {socials.length > 0 && (
-                <div className="mt-8 flex justify-center gap-6 text-sm text-mute">
+                <div className="mt-6 flex justify-center gap-2 text-sm text-mute">
                   {socials.map((s) => (
-                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="hover:text-white">
+                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-full px-4 hover:bg-white/5 hover:text-white">
                       {s.label} ↗
                     </a>
                   ))}
