@@ -49,6 +49,13 @@ export default function TrophyCard({ a, index }: { a: Achievement; index: number
   const [flipped, setFlipped] = useState(false);
   const celebrated = useRef(false);
   const host = useRef<HTMLDivElement>(null);
+  const frontBtn = useRef<HTMLButtonElement>(null);
+  const backBtn = useRef<HTMLButtonElement>(null);
+  // Button flips move focus to the other face's button, since the hidden face goes inert.
+  const flipFromButton = (to: React.RefObject<HTMLButtonElement | null>) => {
+    toggle();
+    setTimeout(() => to.current?.focus({ preventScroll: true }), 0);
+  };
   const [rank, eventName] = a.title.includes(" — ") ? a.title.split(" — ") : [a.title, a.event];
   const medal = index === 0 ? "🏆" : "🏅";
 
@@ -65,15 +72,12 @@ export default function TrophyCard({ a, index }: { a: Achievement; index: number
     <div ref={host} className="flip reveal">
       <div
         className={`flip-inner ${flipped ? "is-flipped" : ""}`}
-        role="button"
-        tabIndex={0}
-        aria-pressed={flipped}
-        aria-label={`${rank}, ${eventName}. ${flipped ? "Showing photos and story" : "Click to reveal photos and story"}`}
-        onClick={toggle}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggle())}
+        // Whole card stays clickable for mouse/touch. Ignore clicks that bubble up
+        // from the photo lightbox (it's portalled outside this DOM node).
+        onClick={(e) => e.currentTarget.contains(e.target as Node) && !(e.target as HTMLElement).closest("button") && toggle()}
       >
         {/* FRONT: trophy */}
-        <div className="flip-face card relative flex cursor-pointer flex-col items-center justify-center overflow-hidden p-8 text-center">
+        <div inert={flipped} className="flip-face card relative flex cursor-pointer flex-col items-center justify-center overflow-hidden p-8 text-center">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(251,191,36,0.18),transparent_60%)]" />
           <div className="relative grid h-40 w-40 place-items-center">
             <div aria-hidden className="trophy-ring absolute inset-0 rounded-full border-2 border-dashed border-amber-300/40" />
@@ -86,11 +90,20 @@ export default function TrophyCard({ a, index }: { a: Achievement; index: number
           {a.prize && (
             <p className="relative mt-4 rounded-full bg-amber-400/15 px-4 py-1.5 text-sm font-bold text-amber-300">Prize: {a.prize}</p>
           )}
-          <p className="relative mt-8 animate-pulse text-sm text-accent">Tap to reveal the story ↻</p>
+          <button
+            ref={frontBtn}
+            type="button"
+            onClick={() => flipFromButton(backBtn)}
+            aria-expanded={flipped}
+            aria-label={`Reveal the story behind ${rank}, ${eventName}`}
+            className="relative mt-6 min-h-11 rounded-full border border-accent/30 bg-accent/10 px-5 text-sm font-semibold text-accent transition hover:bg-accent/20"
+          >
+            Reveal the story ↻
+          </button>
         </div>
 
         {/* BACK: photos + story */}
-        <div className="flip-face flip-back card flex cursor-pointer flex-col overflow-hidden p-3">
+        <div inert={!flipped} className="flip-face flip-back card flex cursor-pointer flex-col overflow-hidden p-3">
           <Gallery photos={a.photos} />
           <div className="flex flex-1 flex-col p-4 pt-5">
             <p className="text-xs font-semibold text-accent">
@@ -98,7 +111,14 @@ export default function TrophyCard({ a, index }: { a: Achievement; index: number
             </p>
             <h3 className="mt-2 text-xl font-bold">{a.title}</h3>
             <p className="mt-3 leading-relaxed text-slate-300">{a.description}</p>
-            <p className="mt-auto pt-4 text-xs text-mute">Tap the card to flip back ↻</p>
+            <button
+              ref={backBtn}
+              type="button"
+              onClick={() => flipFromButton(frontBtn)}
+              className="mt-auto self-start pt-4 text-sm font-semibold text-mute underline-offset-4 transition hover:text-white hover:underline"
+            >
+              ↻ Flip back
+            </button>
           </div>
         </div>
       </div>

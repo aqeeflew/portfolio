@@ -1,14 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/portfolio";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
+const title = `${site.fullName} — Cybersecurity & Web`;
+
 export const metadata: Metadata = {
-  title: `${site.fullName} — Cybersecurity & Web`,
+  metadataBase: new URL("https://aqeef-portfolio.vercel.app"),
+  title,
   description: site.tagline,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title,
+    description: site.tagline,
+    siteName: `${site.name} — Portfolio`,
+    locale: "en_MY",
+  },
+  twitter: { card: "summary_large_image", title, description: site.tagline },
 };
+
+export const viewport: Viewport = { themeColor: "#0b1020", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
