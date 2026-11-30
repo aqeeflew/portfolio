@@ -135,8 +135,8 @@ export const site = {
       chapter: "The Defender",
       title: "SOC Analyst Intern at Sakra Edutech",
       text: "Into the SOC: deploying Wazuh SIEM for MySecureSME, writing MITRE ATT&CK-mapped detections, hardening networks with pfSense and earning CompTIA Security+.",
-      photo: "/achievements/sakra-intern.webp",
-      photoPos: "50% 35%",
+      photo: "/achievements/mysecuresme-mysoc.webp",
+      photoPos: "50% 50%",
       tags: ["Wazuh", "MITRE ATT&CK", "Security+"],
     },
     {
