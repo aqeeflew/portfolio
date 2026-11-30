@@ -320,7 +320,7 @@ export default function Home() {
                   🎉 {services.earlyBird}
                 </p>
               )}
-              <div className="grid gap-5 lg:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {services.packages.map((pkg) => (
                   <div
                     key={pkg.name}

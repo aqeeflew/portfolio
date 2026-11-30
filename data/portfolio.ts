@@ -203,13 +203,30 @@ export const services = {
   heading: "Need a portfolio like this?",
   intro:
     "Through Portilo, I build portfolio websites for students, fresh grads, freelancers and creatives in Malaysia. Fast, mobile-friendly, and yours to keep.",
-  earlyBird: "Early bird: 30–40% off for my first 5 clients.",
+  earlyBird: "Early bird: 30–40% off Basic, Pro & Premium for my first 5 clients.",
   packages: [
     {
-      name: "Basic",
+      name: "Student",
       tag: "Starter",
+      price: "RM129",
+      who: "Students, interns & fresh grads",
+      features: [
+        "Ready-made Portilo template",
+        "Your name, photo, about, skills & up to 3 projects",
+        "Download CV button",
+        "Mobile-friendly",
+        "Free subdomain (name.pages.dev)",
+        "1 round of text edits",
+        "Ready in 1–2 working days",
+        "Pay in 2 parts (50/50)",
+      ],
+      highlight: false,
+    },
+    {
+      name: "Basic",
+      tag: "Custom",
       price: "RM299",
-      who: "Students & interns",
+      who: "Job seekers who want their own design",
       features: [
         "One-page portfolio",
         "Hero, About, Skills, 3 projects, Contact",
