@@ -204,6 +204,11 @@ export const services = {
   intro:
     "Through Portilo, I build portfolio websites for students, fresh grads, freelancers and creatives in Malaysia. Fast, mobile-friendly, and yours to keep.",
   earlyBird: "Early bird: 30–40% off Basic, Pro & Premium for my first 5 clients.",
+  studentSpecial: {
+    title: "Student special: website portfolio RM129",
+    text: "For students, interns & fresh grads. Ready-made template with your name, photo & projects, live in 1–2 days. Pay in 2 parts.",
+    cta: "Claim student special",
+  },
   packages: [
     {
       name: "Student",
@@ -221,6 +226,7 @@ export const services = {
         "Pay in 2 parts (50/50)",
       ],
       highlight: false,
+      special: true,
     },
     {
       name: "Basic",
@@ -237,6 +243,7 @@ export const services = {
         "Ready in 3–5 working days",
       ],
       highlight: false,
+      special: false,
     },
     {
       name: "Pro",
@@ -254,6 +261,7 @@ export const services = {
         "Ready in 5–7 working days",
       ],
       highlight: true,
+      special: false,
     },
     {
       name: "Premium",
@@ -271,6 +279,7 @@ export const services = {
         "3 rounds of revisions + 30 min training",
       ],
       highlight: false,
+      special: false,
     },
   ],
   addOns: [
