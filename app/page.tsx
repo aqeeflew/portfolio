@@ -320,17 +320,41 @@ export default function Home() {
                   🎉 {services.earlyBird}
                 </p>
               )}
-              <div className="grid gap-5 lg:grid-cols-3">
+              {services.studentSpecial && (
+                <div className="reveal relative mb-8 overflow-hidden rounded-[1.25rem] border-2 border-amber-400/70 bg-gradient-to-r from-amber-400/15 via-amber-400/5 to-transparent p-6 shadow-[0_0_40px_-10px_rgba(251,191,36,0.5)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+                  <div>
+                    <p className="text-xs font-bold tracking-widest text-amber-300 uppercase">🎓 Special student offer</p>
+                    <p className="mt-1 text-xl font-extrabold sm:text-2xl">{services.studentSpecial.title}</p>
+                    <p className="mt-1 max-w-2xl text-sm text-slate-300">{services.studentSpecial.text}</p>
+                  </div>
+                  <a
+                    href={waFor("Student") || "#contact"}
+                    target={whatsappUrl ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="mt-4 inline-block shrink-0 rounded-full bg-amber-400 px-6 py-3 text-center font-semibold text-ink transition hover:brightness-110 sm:mt-0"
+                  >
+                    {services.studentSpecial.cta}
+                  </a>
+                </div>
+              )}
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {services.packages.map((pkg) => (
                   <div
                     key={pkg.name}
                     data-tilt
                     className={`reveal relative flex flex-col rounded-[1.25rem] p-7 ${
-                      pkg.highlight
-                        ? "border-2 border-accent bg-gradient-to-b from-accent/10 to-transparent"
-                        : "card"
+                      pkg.special
+                        ? "border-2 border-amber-400 bg-gradient-to-b from-amber-400/15 to-transparent shadow-[0_0_45px_-12px_rgba(251,191,36,0.6)]"
+                        : pkg.highlight
+                          ? "border-2 border-accent bg-gradient-to-b from-accent/10 to-transparent"
+                          : "card"
                     }`}
                   >
+                    {pkg.special && (
+                      <span className="absolute -top-3 left-7 rounded-full bg-amber-400 px-3 py-0.5 text-xs font-bold text-ink">
+                        🎓 STUDENT SPECIAL
+                      </span>
+                    )}
                     {pkg.highlight && (
                       <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-0.5 text-xs font-bold text-ink">
                         MOST POPULAR
@@ -339,7 +363,7 @@ export default function Home() {
                     <p className="text-sm font-semibold text-mute">
                       {pkg.name} · {pkg.tag}
                     </p>
-                    <p className="mt-3 text-4xl font-extrabold">{pkg.price}</p>
+                    <p className={`mt-3 text-4xl font-extrabold ${pkg.special ? "text-amber-300" : ""}`}>{pkg.price}</p>
                     <p className="text-sm text-mute">one-time · {pkg.who}</p>
                     <ul className="mt-6 flex-1 space-y-2.5 text-sm text-slate-300">
                       {pkg.features.map((f) => (
@@ -355,7 +379,11 @@ export default function Home() {
                       aria-label={`Choose ${pkg.name} (${pkg.price}) on WhatsApp`}
                       rel="noreferrer"
                       className={`mt-7 rounded-full px-5 py-3 text-center font-semibold transition ${
-                        pkg.highlight ? "bg-accent text-ink hover:brightness-110" : "border border-line hover:bg-white/5"
+                        pkg.special
+                          ? "bg-amber-400 text-ink hover:brightness-110"
+                          : pkg.highlight
+                            ? "bg-accent text-ink hover:brightness-110"
+                            : "border border-line hover:bg-white/5"
                       }`}
                     >
                       Choose {pkg.name}
