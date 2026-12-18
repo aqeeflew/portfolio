@@ -63,7 +63,7 @@ export const site = {
       description:
         "Final Year Project. A triple-layered secure cloud storage platform that AES-encrypts user files to protect data at rest and in transit, with an AI-based malware analyzer that scans every upload and flags malicious files before they're stored. Won 3rd place at i-Hack 2026 and was showcased at NEXSEC 2026.",
       tags: ["AES Encryption", "AI", "Cloud", "FYP"],
-      live: "",
+      live: "https://cloudie.my",
       code: "",
     },
     {
