@@ -196,7 +196,13 @@ export default function Home() {
                   {String(idx + 1).padStart(2, "0")}
                 </div>
                 <h3 className="text-xl font-bold">
-                  <T>{p.title}</T>
+                  {p.live ? (
+                    <a href={p.live} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">
+                      <T>{p.title}</T> <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <T>{p.title}</T>
+                  )}
                 </h3>
                 <p className="mt-3 flex-1 leading-relaxed text-mute">
                   <T>{p.description}</T>
@@ -212,7 +218,7 @@ export default function Home() {
                   <div className="mt-5 flex gap-4 border-t border-line pt-4 text-sm font-semibold">
                     {p.live && (
                       <a href={p.live} target="_blank" rel="noreferrer" className="hover:text-accent">
-                        Live ↗
+                        {p.live.replace(/^https?:\/\//, "")} ↗
                       </a>
                     )}
                     {p.code && (
