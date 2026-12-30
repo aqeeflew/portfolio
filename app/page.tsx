@@ -189,7 +189,7 @@ export default function Home() {
         {/* PROJECTS */}
         <section id="projects" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
           <SectionHead kicker="Projects" title="Things I've built" />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
             {site.projects.map((p, idx) => (
               <article key={p.title + idx} data-tilt className="card reveal group flex flex-col p-6 hover:border-accent/40">
                 <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent/30 to-accent-2/20 font-bold text-accent">
