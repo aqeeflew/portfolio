@@ -67,6 +67,14 @@ export const site = {
       code: "",
     },
     {
+      title: "Naeqah — Digital Wedding Platform",
+      description:
+        "A live product I founded, built and run for Malaysian couples: digital wedding invitations with RSVP, a wedding planner, and a guest photo gallery opened by QR code. Built with bot protection on guest forms, row-level access control in the database and server-verified payments.",
+      tags: ["Next.js", "Supabase", "Cloudflare Workers", "Founder"],
+      live: "https://naeqah.com",
+      code: "",
+    },
+    {
       title: "MySecureSME — SOC Monitoring",
       description:
         "At Sakra Edutech: deployed and administered Wazuh 4.x SIEM for a SOC platform serving Malaysian SMEs. Wrote custom MITRE ATT&CK-mapped rules for SSH brute force, failed logons, lockouts and PowerShell execution, and automated agent rollout with PowerShell.",
@@ -94,6 +102,15 @@ export const site = {
         "Wrote custom Wazuh rules mapped to MITRE ATT&CK for Sysmon events, SSH brute force, Windows failed logons, account lockouts and PowerShell execution.",
         "Configured pfSense firewall rules and network segmentation, set up an Nginx reverse proxy and resolved NAT reflection issues.",
         "Automated Windows agent deployment and removal with PowerShell; built Proxmox VE VMs for security tooling and contributed to a Docker-based Wazuh REST API.",
+      ],
+    },
+    {
+      title: "Founder & Developer",
+      org: "Naeqah Enterprise · naeqah.com",
+      period: "2026 — Present",
+      points: [
+        "Founded and run Naeqah, a digital wedding invitation, planner and guest gallery service for couples in Malaysia.",
+        "Built the full product with Next.js, Supabase and Cloudflare Workers, from card editor and RSVP to checkout and admin dashboard.",
       ],
     },
     {
